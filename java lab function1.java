@@ -46,18 +46,7 @@ public class Main {
     }
 
     // Print in backward direction
-    void printBackward() {
-        Node temp = tail;
-
-        System.out.println("Backward Direction:");
-
-        while (temp != null) {
-            System.out.print(temp.data + " ");
-            temp = temp.prev;
-        }
-
-        System.out.println();
-    }
+   
 
     public static void main(String[] args) {
         Main list = new Main();
@@ -68,6 +57,6 @@ public class Main {
         list.insert(40);
 
         list.printForward();
-        list.printBackward();
+       
     }
 }
