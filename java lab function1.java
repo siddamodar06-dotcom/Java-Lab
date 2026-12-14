@@ -1,33 +1,73 @@
-import java.util.*
-class node{
-    int val;
-    Node next;
+
+class Node {
+    int data;
     Node prev;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.prev = null;
+        this.next = null;
+    }
 }
+
 public class Main {
-    static void printForward(Node head){
-        Node temp = head;
-        while(temp!=null){
-            System.out.print(temp.val+"<->");
-            temp=temp.next;
+
+    Node head = null;
+    Node tail = null;
+
+    // Insert a node at the end
+    void insert(int data) {
+        Node newNode = new Node(data);
+
+        if (head == null) {
+            head = newNode;
+            tail = newNode;
+        } 
+        else {
+            tail.next = newNode;
+            newNode.prev = tail;
+            tail = newNode;
         }
     }
-        System.out.println(null);
+
+    // Print in forward direction
+    void printForward() {
+        Node temp = head;
+
+        System.out.println("Forward Direction:");
+
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+
+        System.out.println();
+    }
+
+    // Print in backward direction
+    void printBackward() {
+        Node temp = tail;
+
+        System.out.println("Backward Direction:");
+
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.prev;
+        }
+
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        Main list = new Main();
+
+        list.insert(10);
+        list.insert(20);
+        list.insert(30);
+        list.insert(40);
+
+        list.printForward();
+        list.printBackward();
+    }
 }
-public static void main(String[args]){
-        Node head = null, 
-        tail=null;
-}
-        for(int i = 1;i<n;i++){
-            Node newNode=new Node()
-            newNode.next=null;newNode.prev=null;
-            newNode.val=i*10
-            }//first value will be 10.
-            if(head==null){
-                head=newNode;
-                newNode.prev = prev;
-                if(prev!=null){}
-                prev.next = newNode;
-                prev = newNode;
-            }
-            printForward(head);
