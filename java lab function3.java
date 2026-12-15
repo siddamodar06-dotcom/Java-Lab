@@ -1,35 +1,59 @@
 import java.util.*
-class node{
-    int val;
-    Node next;
+
+class Node {
+    int data;
     Node prev;
-}
-public class Main {
-     
-    static void insertBeg(Node head){
-        //Insert a node at beginning
-        //First create the node
-        Node newNode = new Node();
-        node.val=999;newNode.next=null;newNode.prev=null;
-        //change the link
-        newNode.next= head;
-        head.prev=newNode;
-        head=newNode;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        prev = null;
+        next = null;
     }
-    public static void main(String[args]){
-        Node head = null, 
-        tail=null;
-        for(int i = 1;i<n;i++){
-            Node newNode=new Node()
-            newNode.next=null;newNode.prev=null;
-            newNode.val=i*10;//first value will be 10.
-            if(head==null){
-                head=newNode;
-                newNode.prev = prev;
-                if(prev!=null){}
-                prev.next = newNode;
-                prev = newNode;
-            }
-        }
 }
+
+public class Main {
+
+    Node head = null;
+    Node tail = null;
+
+    // Insert at beginning
+    void insertBeginning(int data) {
+        Node newNode = new Node(data);
+
+        if (head == null) {
+            head = newNode;
+            tail = newNode;
+        }
+        else {
+            newNode.next = head;
+            head.prev = newNode;
+            head = newNode;
+        }
+    }
+
+ 
+    
+    // Print forward
+    void display() {
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+
+        Main list = new Main();
+
+        list.insertBeginning(20);
+        list.insertBeginning(10);
+
+        System.out.println("Doubly Linked List:");
+        list.display();
+    }
 }
